@@ -1,0 +1,489 @@
+{
+	"info": {
+		"_postman_id": "redis-queue-api-collection",
+		"name": "Redis Queue API",
+		"description": "Complete API collection for Redis Message Queue System with BullMQ",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Producer Service",
+			"item": [
+				{
+					"name": "Health Check",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{producer_url}}/health",
+							"host": [
+								"{{producer_url}}"
+							],
+							"path": [
+								"health"
+							]
+						}
+					}
+				},
+				{
+					"name": "Queue Statistics",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{producer_url}}/queue/stats",
+							"host": [
+								"{{producer_url}}"
+							],
+							"path": [
+								"queue",
+								"stats"
+							]
+						}
+					}
+				},
+				{
+					"name": "Create Email Job",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"to\": \"user@example.com\",\n  \"subject\": \"Test Email from Queue\",\n  \"body\": \"This is a test email sent through the Redis queue system.\",\n  \"priority\": 5\n}"
+						},
+						"url": {
+							"raw": "{{producer_url}}/jobs/email",
+							"host": [
+								"{{producer_url}}"
+							],
+							"path": [
+								"jobs",
+								"email"
+							]
+						}
+					}
+				},
+				{
+					"name": "Create Image Processing Job",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"imageUrl\": \"https://example.com/sample-image.jpg\",\n  \"operations\": [\n    {\n      \"type\": \"resize\",\n      \"width\": 800,\n      \"height\": 600\n    },\n    {\n      \"type\": \"compress\",\n      \"quality\": 80\n    },\n    {\n      \"type\": \"filter\",\n      \"filter\": \"blur\"\n    }\n  ],\n  \"priority\": 3\n}"
+						},
+						"url": {
+							"raw": "{{producer_url}}/jobs/image-processing",
+							"host": [
+								"{{producer_url}}"
+							],
+							"path": [
+								"jobs",
+								"image-processing"
+							]
+						}
+					}
+				},
+				{
+					"name": "Create Generic Job - Notification",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"type\": \"send-notification\",\n  \"data\": {\n    \"type\": \"push\",\n    \"recipients\": [\"user1@example.com\", \"user2@example.com\", \"user3@example.com\"],\n    \"message\": \"Hello! This is a test notification from the queue system.\",\n    \"channels\": [\"push\", \"email\"],\n    \"priority\": \"high\"\n  },\n  \"options\": {\n    \"priority\": 8\n  }\n}"
+						},
+						"url": {
+							"raw": "{{producer_url}}/jobs",
+							"host": [
+								"{{producer_url}}"
+							],
+							"path": [
+								"jobs"
+							]
+						}
+					}
+				},
+				{
+					"name": "Create Generic Job - Data Export",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"type\": \"export-data\",\n  \"data\": {\n    \"exportType\": \"users\",\n    \"format\": \"csv\",\n    \"filters\": {\n      \"active\": true,\n      \"createdAfter\": \"2024-01-01\",\n      \"department\": \"engineering\"\n    },\n    \"destination\": \"https://storage.example.com/exports/\"\n  },\n  \"options\": {\n    \"priority\": 2\n  }\n}"
+						},
+						"url": {
+							"raw": "{{producer_url}}/jobs",
+							"host": [
+								"{{producer_url}}"
+							],
+							"path": [
+								"jobs"
+							]
+						}
+					}
+				},
+				{
+					"name": "Create Generic Job - Report Generation",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"type\": \"generate-report\",\n  \"data\": {\n    \"reportType\": \"sales\",\n    \"parameters\": {\n      \"startDate\": \"2024-01-01\",\n      \"endDate\": \"2024-12-31\",\n      \"region\": \"North America\",\n      \"includeCharts\": true\n    },\n    \"format\": \"pdf\",\n    \"schedule\": \"monthly\"\n  },\n  \"options\": {\n    \"priority\": 1\n  }\n}"
+						},
+						"url": {
+							"raw": "{{producer_url}}/jobs",
+							"host": [
+								"{{producer_url}}"
+							],
+							"path": [
+								"jobs"
+							]
+						}
+					}
+				},
+				{
+					"name": "Create Bulk Jobs",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"jobs\": [\n    {\n      \"type\": \"send-email\",\n      \"data\": {\n        \"to\": \"bulk1@example.com\",\n        \"subject\": \"Bulk Email 1\",\n        \"body\": \"This is bulk email #1\"\n      }\n    },\n    {\n      \"type\": \"send-email\",\n      \"data\": {\n        \"to\": \"bulk2@example.com\",\n        \"subject\": \"Bulk Email 2\",\n        \"body\": \"This is bulk email #2\"\n      }\n    },\n    {\n      \"type\": \"send-notification\",\n      \"data\": {\n        \"type\": \"sms\",\n        \"recipients\": [\"+1234567890\"],\n        \"message\": \"Bulk SMS notification\"\n      }\n    }\n  ]\n}"
+						},
+						"url": {
+							"raw": "{{producer_url}}/jobs/bulk",
+							"host": [
+								"{{producer_url}}"
+							],
+							"path": [
+								"jobs",
+								"bulk"
+							]
+						}
+					}
+				},
+				{
+					"name": "Create Delayed Job",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"type\": \"send-notification\",\n  \"data\": {\n    \"type\": \"email\",\n    \"recipients\": [\"delayed@example.com\"],\n    \"message\": \"This notification was delayed by 10 seconds\"\n  },\n  \"options\": {\n    \"delay\": 10000\n  }\n}"
+						},
+						"url": {
+							"raw": "{{producer_url}}/jobs",
+							"host": [
+								"{{producer_url}}"
+							],
+							"path": [
+								"jobs"
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Job Status",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{producer_url}}/jobs/{{job_id}}",
+							"host": [
+								"{{producer_url}}"
+							],
+							"path": [
+								"jobs",
+								"{{job_id}}"
+							]
+						}
+					}
+				},
+				{
+					"name": "Delete Job",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{producer_url}}/jobs/{{job_id}}",
+							"host": [
+								"{{producer_url}}"
+							],
+							"path": [
+								"jobs",
+								"{{job_id}}"
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Consumer Service",
+			"item": [
+				{
+					"name": "Health Check",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{consumer_url}}/health",
+							"host": [
+								"{{consumer_url}}"
+							],
+							"path": [
+								"health"
+							]
+						}
+					}
+				},
+				{
+					"name": "Queue Statistics",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{consumer_url}}/queue/stats",
+							"host": [
+								"{{consumer_url}}"
+							],
+							"path": [
+								"queue",
+								"stats"
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Active Jobs",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{consumer_url}}/jobs/active",
+							"host": [
+								"{{consumer_url}}"
+							],
+							"path": [
+								"jobs",
+								"active"
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Completed Jobs",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{consumer_url}}/jobs/completed",
+							"host": [
+								"{{consumer_url}}"
+							],
+							"path": [
+								"jobs",
+								"completed"
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Failed Jobs",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{consumer_url}}/jobs/failed",
+							"host": [
+								"{{consumer_url}}"
+							],
+							"path": [
+								"jobs",
+								"failed"
+							]
+						}
+					}
+				},
+				{
+					"name": "Retry Failed Job",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{consumer_url}}/jobs/{{job_id}}/retry",
+							"host": [
+								"{{consumer_url}}"
+							],
+							"path": [
+								"jobs",
+								"{{job_id}}",
+								"retry"
+							]
+						}
+					}
+				},
+				{
+					"name": "Clean Completed Jobs",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{consumer_url}}/jobs/completed",
+							"host": [
+								"{{consumer_url}}"
+							],
+							"path": [
+								"jobs",
+								"completed"
+							]
+						}
+					}
+				},
+				{
+					"name": "Clean Failed Jobs",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{consumer_url}}/jobs/failed",
+							"host": [
+								"{{consumer_url}}"
+							],
+							"path": [
+								"jobs",
+								"failed"
+							]
+						}
+					}
+				},
+				{
+					"name": "Pause Queue",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{consumer_url}}/queue/pause",
+							"host": [
+								"{{consumer_url}}"
+							],
+							"path": [
+								"queue",
+								"pause"
+							]
+						}
+					}
+				},
+				{
+					"name": "Resume Queue",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{consumer_url}}/queue/resume",
+							"host": [
+								"{{consumer_url}}"
+							],
+							"path": [
+								"queue",
+								"resume"
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Worker Info",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{consumer_url}}/worker/info",
+							"host": [
+								"{{consumer_url}}"
+							],
+							"path": [
+								"worker",
+								"info"
+							]
+						}
+					}
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "producer_url",
+			"value": "http://localhost:3001",
+			"type": "string"
+		},
+		{
+			"key": "consumer_url",
+			"value": "http://localhost:3002",
+			"type": "string"
+		},
+		{
+			"key": "job_id",
+			"value": "your-job-id-here",
+			"type": "string"
+		}
+	]
+}

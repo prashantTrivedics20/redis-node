@@ -1,0 +1,31 @@
+{
+  "name": "redis-message-queue",
+  "version": "1.0.0",
+  "description": "Redis-based message queue system with producer and consumer services",
+  "main": "index.js",
+  "scripts": {
+    "start:producer": "node producer/server.js",
+    "start:consumer": "node consumer/server.js",
+    "dev:producer": "nodemon producer/server.js",
+    "dev:consumer": "nodemon consumer/server.js",
+    "install:all": "npm install",
+    "docker:redis": "docker-compose up redis redis-commander -d",
+    "docker:full": "docker-compose -f docker-compose.full.yml up --build",
+    "docker:stop": "docker-compose down",
+    "docker:logs": "docker-compose logs -f"
+  },
+  "dependencies": {
+    "redis": "^4.6.13",
+    "express": "^4.18.2",
+    "bullmq": "^5.4.0",
+    "dotenv": "^16.4.5",
+    "uuid": "^9.0.1",
+    "axios": "^1.6.7"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.3"
+  },
+  "keywords": ["redis", "queue", "background-jobs", "nodejs"],
+  "author": "",
+  "license": "MIT"
+}
